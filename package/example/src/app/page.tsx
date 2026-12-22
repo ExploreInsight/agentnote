@@ -159,7 +159,8 @@ export default function AgentationDocs() {
   return (
     <>
       <article className="article article-home">
-        <CommandBlock command={'pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.1.2.tgz"'} label="Copy install command" />
+        <CommandBlock command="pnpm add -D @exploreinsight/agentnote" label="Copy install command" />
+        <p>Private package access is required. <a href="/install">See sign-in and setup instructions.</a></p>
         <DocHeader
           title="Visual feedback for agents"
           hideTitle

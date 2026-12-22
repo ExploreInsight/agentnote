@@ -29,11 +29,11 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "How do I install it?",
-        answer: "Build the local packages with <code>pnpm pack:local</code> and follow the installation guide, then import and add the <code>&lt;AgentNote /&gt;</code> component to your app. Works with React 18 and Next.js."
+        answer: "Sign in to GitHub Packages with Read access and follow the installation guide, then import and add the <code>&lt;AgentNote /&gt;</code> component to your app. Works with React 18 and Next.js."
       },
       {
         question: "Is there a Claude Code integration?",
-        answer: "Yes. Connect Claude Code to the local MCP package using the setup guide."
+        answer: "Yes. Install the MCP package from GitHub Packages and connect Claude Code using the setup guide."
       },
     ]
   },
@@ -70,7 +70,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "What is Agent Sync?",
-        answer: "Agent Sync connects the browser toolbar to an MCP server. Build the local packages and follow the <a href=\"/install#agent-integration\" class=\"faq-link\">MCP setup guide</a> to connect your agent and set the endpoint on the React component."
+        answer: "Agent Sync connects the browser toolbar to an MCP server. Install the private MCP package and follow the <a href=\"/install#agent-integration\" class=\"faq-link\">MCP setup guide</a> to connect your agent and set the endpoint on the React component."
       },
     ]
   },

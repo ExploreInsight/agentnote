@@ -34,12 +34,14 @@ export default function McpPage() {
         <section>
           <h2 id="installation">Installation</h2>
           <p>Node.js 24 LTS is recommended. Node.js 22 LTS is also supported; Node.js 20 remains compatible. This requirement applies to the MCP server, not the browser toolbar.</p>
-          <p>Build the local tarballs from the AgentNote repository first.</p>
-          <CodeBlock
-            language="bash"
-            copyable
-            code={`pnpm pack:local`}
-          />
+          <p>Ask the package owner for Read access. Sign in once using your GitHub username and your own classic personal access token with <code>read:packages</code> as the password. Never paste tokens into chat or commit them to a repository.</p>
+          <CodeBlock language="bash" copyable code="npm login --scope=@exploreinsight --registry=https://npm.pkg.github.com --auth-type=legacy" />
+          <CodeBlock language="bash" copyable code="npm install -g @exploreinsight/agentnote-mcp" />
+          <details>
+            <summary>Build local archives instead</summary>
+            <p>From the AgentNote repository, build the archives and install the MCP archive.</p>
+            <CodeBlock language="bash" copyable code={'pnpm pack:local\nnpm install -g "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz"'} />
+          </details>
         </section>
 
         <section>
@@ -50,7 +52,7 @@ export default function McpPage() {
           <p>Restart your agent or reload its MCP servers after configuration. Keep the agent running while you annotate so the browser can reach its server.</p>
 
           <h3>2. Verify your setup</h3>
-          <CodeBlock language="bash" copyable code={`npx -y "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz" doctor`} />
+          <CodeBlock language="bash" copyable code={`agentnote-mcp doctor`} />
           <DocNote>
             Checks Node.js, the local server connection, and Claude Code configuration if present. For other clients, also check the server status in your agent.
           </DocNote>
@@ -64,10 +66,10 @@ export default function McpPage() {
           <h2 id="cli-commands">CLI Commands</h2>
           <CodeBlock
             language="bash"
-            code={`npx -y "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz" init      # Setup wizard
-npx -y "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz" server    # Start server
-npx -y "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz" doctor    # Check setup
-npx -y "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz" help      # Show help`}
+            code={`agentnote-mcp init      # Setup wizard
+agentnote-mcp server    # Start server
+agentnote-mcp doctor    # Check setup
+agentnote-mcp help      # Show help`}
           />
         </section>
 
@@ -85,7 +87,7 @@ npx -y "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz" hel
         <section>
           <h2 id="browser-origins">Browser origins and delivery</h2>
           <p>Set <code>AGENTATION_CORS_ORIGINS</code> to a comma-separated list of exact HTTP(S) origins, including ports. The policy also applies to event streams and errors.</p>
-          <CodeBlock language="bash" code={`AGENTATION_CORS_ORIGINS='http://localhost:3000,https://preview.example.com' npx -y "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz" server`} />
+          <CodeBlock language="bash" code={`AGENTATION_CORS_ORIGINS='http://localhost:3000,https://preview.example.com' agentnote-mcp server`} />
           <p>When unset, dev-server origins are allowed: <code>localhost</code>, <code>*.localhost</code>, loopback and private-network addresses, and <code>.local</code>, <code>.test</code> or <code>.internal</code> hostnames on any port. Set the variable for public origins, or to <code>*</code> to allow every origin. An empty value rejects every browser Origin. Requests without an Origin remain allowed; this setting is not authentication.</p>
           <p>Server webhooks retry network failures, timeouts, HTTP 429 and 5xx responses. Each retry keeps the same <code>X-Agentation-Delivery-Id</code> so receivers can deduplicate. Delivery is best effort and in memory; pending deliveries do not survive a restart.</p>
           <p><a href="/webhooks#delivery-retries">Configure delivery retries</a> or <a href="/api#memory-event-history">bound in-memory event history</a>.</p>

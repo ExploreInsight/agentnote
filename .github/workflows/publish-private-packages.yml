@@ -1,0 +1,76 @@
+name: Publish private packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-private-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'ExploreInsight/agentnote' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@exploreinsight'
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Test packages
+        run: |
+          pnpm --filter @exploreinsight/agentnote test
+          pnpm --filter @exploreinsight/agentnote-mcp test
+      - name: Build packages
+        run: |
+          pnpm --filter @exploreinsight/agentnote build
+          pnpm --filter @exploreinsight/agentnote-mcp build
+      - name: Pack packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/agentnote-pack"
+          pnpm --filter @exploreinsight/agentnote pack --pack-destination "$RUNNER_TEMP/agentnote-pack"
+          pnpm --filter @exploreinsight/agentnote-mcp pack --pack-destination "$RUNNER_TEMP/agentnote-pack"
+      - name: Publish and verify private packages
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          registry=https://npm.pkg.github.com
+          for directory in package mcp; do
+            name=$(node -p "require('./$directory/package.json').name")
+            version=$(node -p "require('./$directory/package.json').version")
+            filename="${name#@}"
+            filename="${filename//\//-}"
+            archive="$RUNNER_TEMP/agentnote-pack/$filename-$version.tgz"
+            test -f "$archive"
+            if existing=$(npm view "$name@$version" version --registry "$registry" --loglevel error 2>"$RUNNER_TEMP/agentnote-pack/view-error.log"); then
+              test "$existing" = "$version"
+              echo "$name@$version already exists; skipping."
+            elif grep -q "E404" "$RUNNER_TEMP/agentnote-pack/view-error.log"; then
+              npm publish "$archive" --registry "$registry" --access restricted --ignore-scripts
+            else
+              echo "Unable to check package version for $name."
+              exit 1
+            fi
+            verified=false
+            for attempt in 1 2 3 4 5; do
+              if actual=$(npm view "$name@$version" version --registry "$registry" --loglevel error 2>/dev/null) && [ "$actual" = "$version" ]; then
+                verified=true
+                break
+              fi
+              sleep 3
+            done
+            if [ "$verified" != true ]; then
+              echo "Could not verify $name@$version."
+              exit 1
+            fi
+            echo "Verified $name@$version."
+          done

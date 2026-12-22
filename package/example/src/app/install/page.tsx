@@ -16,10 +16,17 @@ export default function InstallPage() {
 
         <section>
           <h2>Install the package</h2>
-          <p>From the AgentNote repository, build the local packages first.</p>
-          <CodeBlock code="pnpm pack:local" language="bash" copyable />
-          <p>Then run this in your app directory.</p>
-          <CodeBlock code={'pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.1.2.tgz"'} language="bash" copyable />
+          <p>Ask the package owner for Read access to the private GitHub packages. Sign in once with your GitHub username and your own classic personal access token with <code>read:packages</code> as the password. Never paste tokens into chat or commit them to a repository.</p>
+          <CodeBlock code="npm login --scope=@exploreinsight --registry=https://npm.pkg.github.com --auth-type=legacy" language="bash" copyable />
+          <p>Run this in your app directory.</p>
+          <CodeBlock code="pnpm add -D @exploreinsight/agentnote" language="bash" copyable />
+          <details>
+            <summary>Build local archives instead</summary>
+            <p>From the AgentNote repository, build the local packages first.</p>
+            <CodeBlock code="pnpm pack:local" language="bash" copyable />
+            <p>Then install the archive in your app directory.</p>
+            <CodeBlock code={'pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.1.2.tgz"'} language="bash" copyable />
+          </details>
         </section>
 
         <section>
@@ -48,6 +55,8 @@ function App() {
           <h2 id="agent-integration">Connect your agent</h2>
           <p>Claude Code, Codex, Gemini CLI, Grok Build, and other clients can connect through MCP. Use Node.js 24 LTS for a new setup. Node.js 22 LTS and 20 are also compatible.</p>
           <h3>1. Register the MCP server</h3>
+          <p>After signing in above and receiving Read access to the MCP package, install its CLI.</p>
+          <CodeBlock code="npm install -g @exploreinsight/agentnote-mcp" language="bash" copyable />
           <AgentSetup />
           <p>Restart your agent or reload its MCP servers after configuration. Your agent starts the server when it connects.</p>
 
@@ -55,7 +64,7 @@ function App() {
           <p>
             Check that everything is configured correctly:
           </p>
-          <CodeBlock code={'npx -y "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz" doctor'} language="bash" copyable />
+          <CodeBlock code="agentnote-mcp doctor" language="bash" copyable />
           <DocNote>
             The server runs on port 4747 by default. Use <code>--port 8080</code> to change it.
           </DocNote>

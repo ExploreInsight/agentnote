@@ -22,7 +22,7 @@ pnpm pack:local # Build both packages and create local install archives
 
 ## Important
 
-The personal fork uses local package archives. Changes to `package/src/` affect all projects that install the updated archive.
+The personal fork uses local package archives and private GitHub Packages releases. Changes to `package/src/` affect projects that install the updated package. Publishing is manual and only with explicit authorization.
 Website changes (`package/example/`) affect the local example site.
 
 ## PR/Issue Approach

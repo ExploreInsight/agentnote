@@ -15,7 +15,9 @@ Read the root and package `AGENTS.md` instructions before further work. Use Trai
 
 ## AgentNote personal package setup
 
-The local rebrand uses `@exploreinsight/agentnote` and `@exploreinsight/agentnote-mcp`. Run `pnpm pack:local` and refer to the root README for installing the archives in another project. The GitHub fork was renamed to AgentNote and the local origin uses the new URL. The checkout is now at `/Users/chirag/Code/personal/agentnote`. The existing browser storage, MCP tool identifiers, environment variables and SQLite data path are retained for compatibility. The setup skill is linked into `~/.codex/skills/agentnote` on this Mac for use across projects.
+The local rebrand uses `@exploreinsight/agentnote` and `@exploreinsight/agentnote-mcp`. Private registry releases use GitHub Packages via the manual publish workflow on main. Run `pnpm pack:local` and refer to the root README for installing the archives in another project. The GitHub fork was renamed to AgentNote and the local origin uses the new URL. The checkout is now at `/Users/chirag/Code/personal/agentnote`. The existing browser storage, MCP tool identifiers, environment variables and SQLite data path are retained for compatibility. The setup skill is linked into `~/.codex/skills/agentnote` on this Mac for use across projects.
+
+The rebrand, website-wide feedback, and quick-switch feature were merged into `main` in PR #1 (merge commit `a75f271`).
 
 ## Implemented feature
 
@@ -91,10 +93,9 @@ Recorded walkthrough, screenshots and a real Copy all sample are available in th
 
 ### Other pending work
 
-1. User needs to review and approve the feature branch before any integration into `main`.
-2. The first feature retains the existing browser-origin storage scope and optional hash-routing behavior. Simultaneous annotation creation from independent tabs, cross-origin collection sharing, cross-device synchronization, and all mobile drawing or layout gestures have not been claimed as verified.
-3. Build saved prompts, element-specific prompt selection, optional skills, and any further comment-mode improvements individually after discussing the approach with the user.
-4. Voice-based point-and-speak feedback, Skydive, Freefall, DexType, and lightweight model options are future exploration.
-5. The baseline dependency audit still reports 35 pre-existing advisories, including two critical findings. The Zod advisory was removed by upstream PR #229. Dependency remediation is a separate task.
+1. The first feature retains the existing browser-origin storage scope and optional hash-routing behavior. Simultaneous annotation creation from independent tabs, cross-origin collection sharing, cross-device synchronization, and all mobile drawing or layout gestures have not been claimed as verified.
+2. Build saved prompts, element-specific prompt selection, optional skills, and any further comment-mode improvements individually after discussing the approach with the user.
+3. Voice-based point-and-speak feedback, Skydive, Freefall, DexType, and lightweight model options are future exploration.
+4. The baseline dependency audit still reports 35 pre-existing advisories, including two critical findings. The Zod advisory was removed by upstream PR #229. Dependency remediation is a separate task.
 
 The previously deferred upstream PRs are #219, #220, #222, #224 and #239. Review them before a later merge if they become relevant.

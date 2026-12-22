@@ -16,7 +16,12 @@ reaches the agent. Verify that final step before calling setup complete.
    - Look for `@exploreinsight/agentnote` and an existing `<AgentNote>` mount before installing.
    - If already mounted, inspect its `endpoint` and current MCP setup. Do not
      exit just because the component exists, and do not add a duplicate mount.
-   - Install the local archive if missing, using the existing lockfile's package manager. For pnpm:
+   - If the user already has private GitHub Packages read access and has signed in
+     with `npm login --scope=@exploreinsight --registry=https://npm.pkg.github.com --auth-type=legacy`,
+     install `@exploreinsight/agentnote` with the project's package manager.
+     If authentication is required, ask the user to complete npm login and use
+     their own GitHub token as the password in the terminal. Do not request the token in chat.
+   - For a local development build, use the existing lockfile's package manager. For pnpm:
      `pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.1.2.tgz"`.
      For npm, use `npm install -D` with the same archive. Build a fresh archive with
      `pnpm pack:local` in the AgentNote repository if needed.
@@ -51,7 +56,9 @@ reaches the agent. Verify that final step before calling setup complete.
 
 4. **Configure the agent when MCP was requested**
    - Use the project's existing MCP client and configuration conventions.
-   - Install the local MCP archive once if the binary is missing:
+   - Install `npm install -g @exploreinsight/agentnote-mcp` if the CLI is missing
+     and private registry access is already configured.
+   - For a local development build, install the MCP archive once:
      `npm install -g "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz"`.
    - The launch command must include the `server` subcommand:
      `agentnote-mcp server`.

@@ -6,13 +6,27 @@ Derived from [Agentation](https://github.com/benjitaylor/agentation). See the in
 
 ## Install
 
+Ask the maintainer for read access to the private
+[GitHub Packages package](https://github.com/ExploreInsight?tab=packages).
+Create a [GitHub personal access token (classic)](https://github.com/settings/tokens)
+with `read:packages` and sign in using your GitHub username and the token:
+
+```bash
+npm login --scope=@exploreinsight --registry=https://npm.pkg.github.com --auth-type=legacy
+pnpm add -D @exploreinsight/agentnote
+```
+
+Use `npm install -D @exploreinsight/agentnote` if your project uses npm. If
+the scope is not already mapped to GitHub Packages, add
+`@exploreinsight:registry=https://npm.pkg.github.com` to the project's `.npmrc`.
+Keep authentication tokens in your personal npm configuration.
+
+For a local development build, run `pnpm pack:local` in the AgentNote repository
+and install the archive:
+
 ```bash
 pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.1.2.tgz"
 ```
-
-Run `pnpm pack:local` from the AgentNote repository first. The command creates
-local package archives for installation in any project. Install from your
-project directory using the command above.
 
 ## Usage
 
@@ -40,13 +54,13 @@ MCP server, provide its HTTP URL explicitly:
 <AgentNote endpoint="http://localhost:4747" />
 ```
 
-Configure your coding agent to run the locally installed MCP server. Install its
-archive with `npm install -g "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz"`,
-then run `agentnote-mcp server`. Use the same
+Configure your coding agent to run the MCP server. After receiving read access
+to the MCP package and signing in to GitHub Packages, install it with
+`npm install -g @exploreinsight/agentnote-mcp`, then run `agentnote-mcp server`. Use the same
 server and port in both places. A healthy MCP server alone does not connect the
 browser: create a test annotation and ask your agent to read
 `agentation_get_all_pending`, confirming the exact comment and page. See the
-[MCP setup guide](https://github.com/ExploreInsight/agentnote/tree/feature/website-wide-feedback/mcp) for the complete flow.
+[MCP setup guide](https://github.com/ExploreInsight/agentnote/tree/main/mcp) for the complete flow.
 
 ## Features
 

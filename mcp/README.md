@@ -14,15 +14,24 @@ The previous MCP release advertised Node.js 18, but its SQLite dependency alread
 
 ## Installation
 
-Build the local packages from the repository root with Node.js 22 and pnpm 10.
+Request read access to the private MCP package from the AgentNote maintainer.
+Sign in to GitHub Packages using your GitHub username and a
+[personal access token (classic)](https://github.com/settings/tokens) with
+`read:packages` permission:
+
+```bash
+npm login --scope=@exploreinsight --registry=https://npm.pkg.github.com --auth-type=legacy
+npm install -g @exploreinsight/agentnote-mcp
+```
+
+The global install makes the `agentnote-mcp` CLI available across projects.
+
+For a local development build, use Node 22 and pnpm 10 and run:
 
 ```bash
 pnpm pack:local
 npm install -g "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz"
 ```
-
-The global install makes the CLI available across projects. The scoped package
-is distributed locally as a tarball.
 
 ## Quick Start
 

@@ -5,11 +5,11 @@ import { CodeBlock } from "./CodeBlock";
 import { Select } from "./Select";
 
 const clients = [
-  { name: "Claude Code", command: "claude mcp add agentnote -- npx -y \"$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz\" server", docs: "https://code.claude.com/docs/en/mcp" },
-  { name: "Codex", command: "codex mcp add agentnote -- npx -y \"$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz\" server", docs: "https://developers.openai.com/codex/mcp/" },
-  { name: "Gemini CLI", command: "gemini mcp add agentnote npx -- -y \"$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz\" server", docs: "https://geminicli.com/docs/tools/mcp-server/" },
-  { name: "Grok Build", command: "grok mcp add agentnote -- npx -y \"$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz\" server", docs: "https://docs.x.ai/build/features/mcp-servers" },
-  { name: "Other MCP clients", command: 'npx -y \"$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz\" server', docs: null },
+  { name: "Claude Code", command: "claude mcp add agentnote -- agentnote-mcp server", docs: "https://code.claude.com/docs/en/mcp" },
+  { name: "Codex", command: "codex mcp add agentnote -- agentnote-mcp server", docs: "https://developers.openai.com/codex/mcp/" },
+  { name: "Gemini CLI", command: "gemini mcp add agentnote agentnote-mcp server", docs: "https://geminicli.com/docs/tools/mcp-server/" },
+  { name: "Grok Build", command: "grok mcp add agentnote -- agentnote-mcp server", docs: "https://docs.x.ai/build/features/mcp-servers" },
+  { name: "Other MCP clients", command: 'agentnote-mcp server', docs: null },
 ];
 
 export function AgentSetup() {
