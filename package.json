@@ -7,7 +7,7 @@
     "build": "pnpm --filter @exploreinsight/agentnote build",
     "example": "pnpm --filter feedback-tool-example dev",
     "pack": "cd package && pnpm pack",
-    "pack:local": "pnpm --filter @exploreinsight/agentnote build && pnpm --filter @exploreinsight/agentnote-mcp build && mkdir -p \"$HOME/.local/share/agentnote\" && pnpm --filter @exploreinsight/agentnote pack --pack-destination \"$HOME/.local/share/agentnote\" && pnpm --filter @exploreinsight/agentnote-mcp pack --pack-destination \"$HOME/.local/share/agentnote\"",
+    "pack:local": "pnpm --filter @exploreinsight/agentnote build && mkdir -p \"$HOME/.local/share/agentnote\" && pnpm --filter @exploreinsight/agentnote pack --pack-destination \"$HOME/.local/share/agentnote\"",
     "mcp": "pnpm --filter @exploreinsight/agentnote-mcp start"
   },
   "pnpm": {

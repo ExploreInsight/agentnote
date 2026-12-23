@@ -8,45 +8,50 @@ The MCP (Model Context Protocol) server connects AgentNote to Claude Code, Codex
 
 ## Runtime requirement
 
-Node.js 24 LTS is recommended; Node.js 22 LTS is also supported. The minimum is Node.js 20, which remains compatible but is no longer maintained by Node.js. The browser toolbar has no Node.js runtime requirement.
+Node.js 22 is recommended. The minimum is Node.js 20, which remains compatible but is no longer maintained by Node.js. The browser toolbar has no Node.js runtime requirement.
 
-The previous MCP release advertised Node.js 18, but its SQLite dependency already required Node.js 20 or newer. This release corrects that metadata; it does not introduce a new SQLite runtime minimum.
+The legacy MCP package 1.3.2 remains available for existing users. New installs use the combined AgentNote package.
 
 ## Installation
 
-Request read access to the private MCP package from the AgentNote maintainer.
+Request read access to the private `@exploreinsight/agentnote` package from the AgentNote maintainer.
 Sign in to GitHub Packages using your GitHub username and a
 [personal access token (classic)](https://github.com/settings/tokens) with
 `read:packages` permission:
 
 ```bash
 npm login --scope=@exploreinsight --registry=https://npm.pkg.github.com --auth-type=legacy
-npm install -g @exploreinsight/agentnote-mcp
+pnpm add -D @exploreinsight/agentnote
 ```
 
-The global install makes the `agentnote-mcp` CLI available across projects.
+The combined package includes the toolbar and `agentnote-mcp` CLI. If needed, add
+`@exploreinsight:registry=https://npm.pkg.github.com` to your project’s `.npmrc`.
 
 For a local development build, use Node 22 and pnpm 10 and run:
 
 ```bash
 pnpm pack:local
-npm install -g "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz"
+pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.2.0.tgz"
 ```
+
+For persistent SQLite storage, pnpm may require allowing the `better-sqlite3`
+build script in the consuming project. If SQLite is unavailable, the server
+falls back to memory and loses annotations when stopped.
 
 ## Quick Start
 
 ### 1. Add to your agent
 
 ```bash
-agentnote-mcp init
+codex mcp add agentnote -- npx -y --package=@exploreinsight/agentnote agentnote-mcp server
 ```
 
-The setup wizard registers the installed CLI with Claude Code. For other MCP
-clients, configure the `agentnote` server to run `agentnote-mcp` with the
-argument `server`. You can also register it manually with Claude Code.
+For a local project install, you can instead run `pnpm exec agentnote-mcp server`
+to start the server. Configure other MCP clients to launch the installed CLI with
+the `server` argument. For Claude Code, the CLI’s init wizard can register it:
 
 ```bash
-claude mcp add agentnote -- agentnote-mcp server
+pnpm exec agentnote-mcp init
 ```
 
 ### 2. Start your agent
@@ -184,7 +189,7 @@ export AGENTATION_WEBHOOKS=https://server1.com/hook,https://server2.com/hook
 ## Programmatic Usage
 
 ```typescript
-import { startHttpServer, startMcpServer } from '@exploreinsight/agentnote-mcp';
+import { startHttpServer, startMcpServer } from '@exploreinsight/agentnote/mcp';
 
 // Start HTTP server on port 4747
 startHttpServer(4747);

@@ -22,7 +22,7 @@ reaches the agent. Verify that final step before calling setup complete.
      If authentication is required, ask the user to complete npm login and use
      their own GitHub token as the password in the terminal. Do not request the token in chat.
    - For a local development build, use the existing lockfile's package manager. For pnpm:
-     `pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.1.2.tgz"`.
+     `pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.2.0.tgz"`.
      For npm, use `npm install -D` with the same archive. Build a fresh archive with
      `pnpm pack:local` in the AgentNote repository if needed.
 
@@ -56,15 +56,13 @@ reaches the agent. Verify that final step before calling setup complete.
 
 4. **Configure the agent when MCP was requested**
    - Use the project's existing MCP client and configuration conventions.
-   - Install `npm install -g @exploreinsight/agentnote-mcp` if the CLI is missing
-     and private registry access is already configured.
-   - For a local development build, install the MCP archive once:
-     `npm install -g "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz"`.
+   - The installed `@exploreinsight/agentnote` package includes the CLI.
+     For a pnpm project, run `pnpm exec agentnote-mcp server`.
    - The launch command must include the `server` subcommand:
      `agentnote-mcp server`.
-   - For supported agents, `codex mcp add agentnote -- agentnote-mcp server` is one
-     setup option. For Claude Code, use
-     `claude mcp add agentnote -- agentnote-mcp server` or the init wizard.
+   - For Codex, after GitHub Packages login and scope mapping, use
+     `codex mcp add agentnote -- npx -y --package=@exploreinsight/agentnote agentnote-mcp server`.
+     An installed absolute CLI path also works. For Claude Code, use the init wizard.
    - Apply the same custom port to the server command and component endpoint.
    - Restart or reconnect the agent when its configuration requires it. Do not
      create a second HTTP server on a port already owned by the working server.
@@ -85,5 +83,5 @@ reaches the agent. Verify that final step before calling setup complete.
 
 - The development guard prevents the toolbar from appearing in production.
 - AgentNote requires React 18 or newer.
-- Installing the toolbar does not install, configure or connect an MCP server.
+- Installing the package includes the CLI; configure and run the server for live sync.
 - Manual copy mode is supported and does not need a running server.

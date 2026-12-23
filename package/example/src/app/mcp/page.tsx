@@ -16,7 +16,7 @@ export default function McpPage() {
         <section>
           <h2 id="overview">Overview</h2>
           <p>
-            The <code>@exploreinsight/agentnote-mcp</code> package provides an MCP server that allows AI coding agents
+            The <code>@exploreinsight/agentnote</code> package includes an MCP server that allows AI coding agents
             (including Claude Code, Codex, Gemini CLI, and Grok Build) to receive and respond to web page annotations created with the AgentNote toolbar.
             Once connected, your agent can read the feedback and element context directly.
           </p>
@@ -36,11 +36,12 @@ export default function McpPage() {
           <p>Node.js 24 LTS is recommended. Node.js 22 LTS is also supported; Node.js 20 remains compatible. This requirement applies to the MCP server, not the browser toolbar.</p>
           <p>Ask the package owner for Read access. Sign in once using your GitHub username and your own classic personal access token with <code>read:packages</code> as the password. Never paste tokens into chat or commit them to a repository.</p>
           <CodeBlock language="bash" copyable code="npm login --scope=@exploreinsight --registry=https://npm.pkg.github.com --auth-type=legacy" />
-          <CodeBlock language="bash" copyable code="npm install -g @exploreinsight/agentnote-mcp" />
+          <p>Install the combined toolbar and MCP package in your project.</p>
+          <CodeBlock language="bash" copyable code="pnpm add -D @exploreinsight/agentnote" />
           <details>
             <summary>Build local archives instead</summary>
-            <p>From the AgentNote repository, build the archives and install the MCP archive.</p>
-            <CodeBlock language="bash" copyable code={'pnpm pack:local\nnpm install -g "$HOME/.local/share/agentnote/exploreinsight-agentnote-mcp-1.3.2.tgz"'} />
+            <p>From the AgentNote repository, build the archive, then install it in your project.</p>
+            <CodeBlock language="bash" copyable code={'pnpm pack:local\npnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.2.0.tgz"'} />
           </details>
         </section>
 
@@ -52,7 +53,7 @@ export default function McpPage() {
           <p>Restart your agent or reload its MCP servers after configuration. Keep the agent running while you annotate so the browser can reach its server.</p>
 
           <h3>2. Verify your setup</h3>
-          <CodeBlock language="bash" copyable code={`agentnote-mcp doctor`} />
+          <CodeBlock language="bash" copyable code={`pnpm exec agentnote-mcp doctor`} />
           <DocNote>
             Checks Node.js, the local server connection, and Claude Code configuration if present. For other clients, also check the server status in your agent.
           </DocNote>
@@ -66,10 +67,10 @@ export default function McpPage() {
           <h2 id="cli-commands">CLI Commands</h2>
           <CodeBlock
             language="bash"
-            code={`agentnote-mcp init      # Setup wizard
-agentnote-mcp server    # Start server
-agentnote-mcp doctor    # Check setup
-agentnote-mcp help      # Show help`}
+            code={`pnpm exec agentnote-mcp init      # Setup wizard
+pnpm exec agentnote-mcp server    # Start server
+pnpm exec agentnote-mcp doctor    # Check setup
+pnpm exec agentnote-mcp help      # Show help`}
           />
         </section>
 
@@ -87,7 +88,7 @@ agentnote-mcp help      # Show help`}
         <section>
           <h2 id="browser-origins">Browser origins and delivery</h2>
           <p>Set <code>AGENTATION_CORS_ORIGINS</code> to a comma-separated list of exact HTTP(S) origins, including ports. The policy also applies to event streams and errors.</p>
-          <CodeBlock language="bash" code={`AGENTATION_CORS_ORIGINS='http://localhost:3000,https://preview.example.com' agentnote-mcp server`} />
+          <CodeBlock language="bash" code={`AGENTATION_CORS_ORIGINS='http://localhost:3000,https://preview.example.com' pnpm exec agentnote-mcp server`} />
           <p>When unset, dev-server origins are allowed: <code>localhost</code>, <code>*.localhost</code>, loopback and private-network addresses, and <code>.local</code>, <code>.test</code> or <code>.internal</code> hostnames on any port. Set the variable for public origins, or to <code>*</code> to allow every origin. An empty value rejects every browser Origin. Requests without an Origin remain allowed; this setting is not authentication.</p>
           <p>Server webhooks retry network failures, timeouts, HTTP 429 and 5xx responses. Each retry keeps the same <code>X-Agentation-Delivery-Id</code> so receivers can deduplicate. Delivery is best effort and in memory; pending deliveries do not survive a restart.</p>
           <p><a href="/webhooks#delivery-retries">Configure delivery retries</a> or <a href="/api#memory-event-history">bound in-memory event history</a>.</p>
@@ -335,7 +336,7 @@ Continue watching until I say stop or timeout is reached.`}
   AFSEvent,
   AFSEventType,
   ActionRequest,
-} from '@exploreinsight/agentnote-mcp';`}
+} from '@exploreinsight/agentnote/mcp';`}
           />
         </section>
       </article>

@@ -216,7 +216,7 @@ async function runDoctor() {
     new Database(":memory:").close();
     results.push({ name: "Storage", status: "pass", message: "SQLite available (annotations persist in ~/.agentation/store.db)" });
   } catch (error) {
-    results.push({ name: "Storage", status: "warn", message: `SQLite unavailable (${error instanceof Error ? error.message.split("\n")[0] : String(error)}). The server keeps annotations in memory only; reinstall @exploreinsight/agentnote-mcp for this Node.js version.` });
+    results.push({ name: "Storage", status: "warn", message: `SQLite unavailable (${error instanceof Error ? error.message.split("\n")[0] : String(error)}). The server keeps annotations in memory only; reinstall @exploreinsight/agentnote for this Node.js version.` });
   }
 
   // Check 3: Stale config at old (wrong) path

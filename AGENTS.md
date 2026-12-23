@@ -4,7 +4,7 @@ Monorepo containing:
 
 1. **npm package** (`package/`) - See `package/AGENTS.md`
 2. **Website/docs** (`package/example/`) - See `package/example/AGENTS.md`
-3. **MCP server** (`mcp/`, packaged as `@exploreinsight/agentnote-mcp`)
+3. **MCP server** (`mcp/`, a private workspace bundled in `@exploreinsight/agentnote`)
 4. **Agent skills** (`skills/`)
 
 ## What is AgentNote?
@@ -17,7 +17,7 @@ A floating toolbar for annotating web pages and collecting structured feedback f
 pnpm install    # Install all workspace dependencies
 pnpm dev        # Run both package watch + website dev server
 pnpm build      # Build package only
-pnpm pack:local # Build both packages and create local install archives
+pnpm pack:local # Build the toolbar and MCP server into one install archive
 ```
 
 ## Important

@@ -1,6 +1,6 @@
 {
   "name": "@exploreinsight/agentnote",
-  "version": "3.1.2",
+  "version": "3.2.0",
   "description": "Visual feedback for AI coding agents",
   "sideEffects": false,
   "license": "PolyForm-Shield-1.0.0",
@@ -22,13 +22,24 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       }
+    },
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "import": {
+        "types": "./dist/mcp/index.d.mts",
+        "default": "./dist/mcp/index.mjs"
+      },
+      "require": {
+        "types": "./dist/mcp/index.d.ts",
+        "default": "./dist/mcp/index.js"
+      }
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && pnpm -C ../mcp exec tsup --out-dir ../package/dist/mcp",
     "watch": "tsup --watch",
     "dev": "pnpm build && pnpm watch",
     "test": "vitest run",
@@ -65,5 +76,18 @@
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
+  },
+  "bin": {
+    "agentnote-mcp": "./dist/mcp/cli.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.0.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^12.11.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }

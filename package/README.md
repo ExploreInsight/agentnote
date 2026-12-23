@@ -25,7 +25,7 @@ For a local development build, run `pnpm pack:local` in the AgentNote repository
 and install the archive:
 
 ```bash
-pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.1.2.tgz"
+pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.2.0.tgz"
 ```
 
 ## Usage
@@ -54,10 +54,11 @@ MCP server, provide its HTTP URL explicitly:
 <AgentNote endpoint="http://localhost:4747" />
 ```
 
-Configure your coding agent to run the MCP server. After receiving read access
-to the MCP package and signing in to GitHub Packages, install it with
-`npm install -g @exploreinsight/agentnote-mcp`, then run `agentnote-mcp server`. Use the same
-server and port in both places. A healthy MCP server alone does not connect the
+The combined package includes the MCP CLI. In the project, run
+`pnpm exec agentnote-mcp server` or register it with your coding agent. For Codex,
+use `codex mcp add agentnote -- npx -y --package=@exploreinsight/agentnote agentnote-mcp server`
+after configuring GitHub Packages access. Use the same server and port in
+both places. A healthy MCP server alone does not connect the
 browser: create a test annotation and ask your agent to read
 `agentation_get_all_pending`, confirming the exact comment and page. See the
 [MCP setup guide](https://github.com/ExploreInsight/agentnote/tree/main/mcp) for the complete flow.

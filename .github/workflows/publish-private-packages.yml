@@ -2,6 +2,9 @@ name: Publish private packages
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['package/package.json', '.github/workflows/publish-private-packages.yml']
 
 permissions:
   contents: read
@@ -13,7 +16,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'ExploreInsight/agentnote' && github.ref == 'refs/heads/main'
+    if: github.repository == 'ExploreInsight/agentnote' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publish-private]'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,19 +35,21 @@ jobs:
       - name: Build packages
         run: |
           pnpm --filter @exploreinsight/agentnote build
-          pnpm --filter @exploreinsight/agentnote-mcp build
       - name: Pack packages
         run: |
           mkdir -p "$RUNNER_TEMP/agentnote-pack"
           pnpm --filter @exploreinsight/agentnote pack --pack-destination "$RUNNER_TEMP/agentnote-pack"
-          pnpm --filter @exploreinsight/agentnote-mcp pack --pack-destination "$RUNNER_TEMP/agentnote-pack"
       - name: Publish and verify private packages
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           registry=https://npm.pkg.github.com
-          for directory in package mcp; do
+          for directory in package; do
+            # The existing package must be private before uploading a new version.
+            visibility=$(gh api /users/ExploreInsight/packages/npm/agentnote --jq .visibility)
+            test "$visibility" = private
             name=$(node -p "require('./$directory/package.json').name")
             version=$(node -p "require('./$directory/package.json').version")
             filename="${name#@}"
@@ -72,5 +77,6 @@ jobs:
               echo "Could not verify $name@$version."
               exit 1
             fi
-            echo "Verified $name@$version."
+            test "$(gh api /users/ExploreInsight/packages/npm/agentnote --jq .visibility)" = private
+            echo "Verified $name@$version with private visibility."
           done

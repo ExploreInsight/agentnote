@@ -13,9 +13,25 @@ Updated December 21, 2026, after the user's hands-on review.
 
 Read the root and package `AGENTS.md` instructions before further work. Use Trail in the repository root for architecture and code discovery. The dependency lockfiles are managed with pnpm 10. Use Node 22 for the existing test environment and native SQLite dependency.
 
+## Combined private package
+
+The combined `@exploreinsight/agentnote` package contains the toolbar and MCP CLI.
+Use `pnpm pack:local` to build `$HOME/.local/share/agentnote/exploreinsight-agentnote-3.2.0.tgz`.
+Node.js 20 or newer is required for the CLI; Node.js 22 is recommended.
+If pnpm blocks the `better-sqlite3` build, allow its build script for persistent
+SQLite storage; otherwise the server can fall back to memory.
+Recipients need Read access to the combined private GitHub package and their own
+GitHub Packages login. Run `pnpm exec agentnote-mcp server` from a project with
+the package installed, or register Codex with
+`codex mcp add agentnote -- npx -y --package=@exploreinsight/agentnote agentnote-mcp server`.
+The legacy MCP package 1.3.2 remains available to existing users; no new release
+of that package is planned.
+
 ## AgentNote personal package setup
 
-The local rebrand uses `@exploreinsight/agentnote` and `@exploreinsight/agentnote-mcp`. Private registry releases use GitHub Packages via the manual publish workflow on main. Run `pnpm pack:local` and refer to the root README for installing the archives in another project. The GitHub fork was renamed to AgentNote and the local origin uses the new URL. The checkout is now at `/Users/chirag/Code/personal/agentnote`. The existing browser storage, MCP tool identifiers, environment variables and SQLite data path are retained for compatibility. The setup skill is linked into `~/.codex/skills/agentnote` on this Mac for use across projects.
+The original rebrand used `@exploreinsight/agentnote` and `@exploreinsight/agentnote-mcp`. Private registry releases use GitHub Packages via the publish workflow on main.
+A package manifest change with `[publish-private]` in the main commit message
+triggers publishing; manual dispatch is also supported. Refer to the root README for current installation instructions. The GitHub fork was renamed to AgentNote and the local origin uses the new URL. The checkout is now at `/Users/chirag/Code/personal/agentnote`. The existing browser storage, MCP tool identifiers, environment variables and SQLite data path are retained for compatibility. The setup skill is linked into `~/.codex/skills/agentnote` on this Mac for use across projects.
 
 The rebrand, website-wide feedback, and quick-switch feature were merged into `main` in PR #1 (merge commit `a75f271`).
 

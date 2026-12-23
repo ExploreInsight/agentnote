@@ -4,12 +4,14 @@ import { useId, useState } from "react";
 import { CodeBlock } from "./CodeBlock";
 import { Select } from "./Select";
 
+const serverArgs = "npx -y --package=@exploreinsight/agentnote agentnote-mcp server";
+
 const clients = [
-  { name: "Claude Code", command: "claude mcp add agentnote -- agentnote-mcp server", docs: "https://code.claude.com/docs/en/mcp" },
-  { name: "Codex", command: "codex mcp add agentnote -- agentnote-mcp server", docs: "https://developers.openai.com/codex/mcp/" },
-  { name: "Gemini CLI", command: "gemini mcp add agentnote agentnote-mcp server", docs: "https://geminicli.com/docs/tools/mcp-server/" },
-  { name: "Grok Build", command: "grok mcp add agentnote -- agentnote-mcp server", docs: "https://docs.x.ai/build/features/mcp-servers" },
-  { name: "Other MCP clients", command: 'agentnote-mcp server', docs: null },
+  { name: "Claude Code", command: `claude mcp add agentnote -- ${serverArgs}`, docs: "https://code.claude.com/docs/en/mcp" },
+  { name: "Codex", command: `codex mcp add agentnote -- ${serverArgs}`, docs: "https://developers.openai.com/codex/mcp/" },
+  { name: "Gemini CLI", command: `gemini mcp add agentnote ${serverArgs}`, docs: "https://geminicli.com/docs/tools/mcp-server/" },
+  { name: "Grok Build", command: `grok mcp add agentnote -- ${serverArgs}`, docs: "https://docs.x.ai/build/features/mcp-servers" },
+  { name: "Other MCP clients", command: serverArgs, docs: null },
 ];
 
 export function AgentSetup() {
@@ -26,7 +28,7 @@ export function AgentSetup() {
       {selected === "Other MCP clients" ? (
         <p className="docs-caption">Add a local stdio MCP server named <code>agentnote</code> with this command.</p>
       ) : (
-        <p className="docs-caption">Run this in your terminal with {client.name} installed.</p>
+        <p className="docs-caption">Run this in your terminal with {client.name} installed. The server uses the combined package from GitHub Packages.</p>
       )}
       <CodeBlock key={selected} code={client.command} language="bash" copyable />
       {client.docs && <p className="docs-caption"><a href={client.docs} target="_blank" rel="noopener noreferrer">{client.name} MCP documentation ↗</a></p>}

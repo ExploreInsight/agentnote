@@ -7,7 +7,7 @@ Click elements on your page, add notes, and collect structured feedback that hel
 ## Install in your projects
 
 AgentNote is distributed through the private GitHub Packages registry under
-`@exploreinsight`. Ask the maintainer for read access to the packages you need.
+`@exploreinsight`. Ask the maintainer for read access to the combined package.
 
 Create a [GitHub personal access token (classic)](https://github.com/settings/tokens)
 with `read:packages` permission. Sign in once on your development machine:
@@ -17,7 +17,8 @@ npm login --scope=@exploreinsight --registry=https://npm.pkg.github.com --auth-t
 ```
 
 Enter your GitHub username and use the token as your password. Keep the token
-in your personal npm configuration. Then install the toolbar from your app directory:
+in your personal npm configuration. Then install AgentNote from your app directory.
+This includes the toolbar and MCP CLI:
 
 ```bash
 pnpm add -D @exploreinsight/agentnote
@@ -43,7 +44,7 @@ pnpm pack:local
 To test a local build in another project, install its archive:
 
 ```bash
-pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.1.2.tgz"
+pnpm add -D "$HOME/.local/share/agentnote/exploreinsight-agentnote-3.2.0.tgz"
 ```
 
 After changing AgentNote, run `pnpm pack:local` again. To refresh a project's
@@ -52,17 +53,19 @@ the new archive.
 
 ### Share access
 
-The maintainer can open each package in the
+The maintainer can open the
 [ExploreInsight packages list](https://github.com/ExploreInsight?tab=packages),
-choose Package settings → Manage access, then invite the recipient's GitHub
-account with **Read** access. Keep both packages private and use independent
-package permissions if a package is linked to the public repository.
+select the combined `@exploreinsight/agentnote` package, choose Package settings →
+Manage access, and invite the recipient's GitHub account with **Read** access.
+Keep the package private and use independent package permissions if it is linked
+to the public repository.
 
 Each recipient uses their own GitHub account and read-only token to sign in
 and install. The source code and package archives retain Agentation's license
 and notices. Sharing and use must comply with that license.
 
-For future versions, bump the intended package version and manually run the
+For future versions, bump the package version and include `[publish-private]` in
+the main commit message, or manually run the
 [Publish private packages workflow](https://github.com/ExploreInsight/agentnote/actions/workflows/publish-private-packages.yml)
 on `main`. Existing published versions are skipped so they cannot be accidentally overwritten.
 
@@ -94,15 +97,20 @@ connect the toolbar to its HTTP endpoint:
 ```
 
 Keep the agent running, add a test annotation, and ask it to read the feedback.
-Install the built MCP package once and start the server through your coding agent's MCP configuration:
+The combined package includes the MCP CLI. In an app with AgentNote installed, run:
 
 ```bash
-npm install -g @exploreinsight/agentnote-mcp
-codex mcp add agentnote -- agentnote-mcp server
+pnpm exec agentnote-mcp server
 ```
 
-Grant read access to the MCP package as well if the recipient needs agent sync.
-See the [MCP README](mcp/README.md) for local-build and setup options.
+To let Codex launch it across projects after GitHub Packages login and scope mapping:
+
+```bash
+codex mcp add agentnote -- npx -y --package=@exploreinsight/agentnote agentnote-mcp server
+```
+
+See the [MCP README](mcp/README.md) for setup options. The legacy MCP package
+1.3.2 remains available for existing users.
 
 ## Features
 
@@ -126,6 +134,7 @@ AgentNote captures class names, selectors, and element positions so AI agents ca
 
 ## Requirements
 
+- Node.js 20+ for the MCP CLI; Node.js 22 is recommended.
 - React 18+
 - Desktop browser recommended for drawing and layout gestures. Tap annotations and the Comments panel also work on narrow viewports.
 

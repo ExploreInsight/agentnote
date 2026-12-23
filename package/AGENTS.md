@@ -10,7 +10,7 @@ This is the publishable npm package. Changes here affect everyone who installs `
 
 ## What Gets Published
 
-- `dist/` folder (compiled from `src/`)
+- `dist/` folder (compiled toolbar and MCP server under `dist/mcp/`)
 - `package.json`, `README.md`, `LICENSE`
 
 ## Before Modifying `src/`
@@ -25,7 +25,7 @@ This is the publishable npm package. Changes here affect everyone who installs `
 import { AgentNote } from '@exploreinsight/agentnote';
 ```
 
-No external runtime dependencies beyond React.
+The browser entry point uses React. The MCP entry point and CLI use Node.js dependencies, including an optional SQLite backend.
 
 ## Programmatic API
 
@@ -53,14 +53,12 @@ The component exposes these callback props (added in 1.2.0):
 
 ## Publishing
 
-When instructed to publish a new npm version:
+When explicitly instructed to publish a new private version:
 
-1. Bump version in `package.json`
-2. Run `pnpm build`
-3. Commit the version bump
-4. Run `npm publish --access public` (will prompt for OTP)
-5. Push to main
-6. Update changelog in `example/src/app/changelog/page.tsx` (add new entry to `releases` array)
-7. Commit and push the changelog update
+1. Bump the version in `package.json`.
+2. Run both workspace test suites and build the combined package.
+3. Check the packed archive contains both the React entry point and MCP CLI.
+4. Commit and push with explicit authorization.
+5. Manually run the private GitHub Packages workflow and verify the resulting package visibility.
 
-Always analyze what changed since the last version to write accurate changelog entries.
+The legacy MCP workspace is no longer independently published.

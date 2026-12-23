@@ -33,7 +33,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "Is there a Claude Code integration?",
-        answer: "Yes. Install the MCP package from GitHub Packages and connect Claude Code using the setup guide."
+        answer: "Yes. The AgentNote package includes MCP. Connect Claude Code using the setup guide."
       },
     ]
   },
@@ -70,7 +70,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "What is Agent Sync?",
-        answer: "Agent Sync connects the browser toolbar to an MCP server. Install the private MCP package and follow the <a href=\"/install#agent-integration\" class=\"faq-link\">MCP setup guide</a> to connect your agent and set the endpoint on the React component."
+        answer: "Agent Sync connects the browser toolbar to an MCP server. Install the AgentNote package and follow the <a href=\"/install#agent-integration\" class=\"faq-link\">MCP setup guide</a> to connect your agent and set the endpoint on the React component."
       },
     ]
   },
